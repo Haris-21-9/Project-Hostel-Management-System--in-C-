@@ -1,0 +1,141 @@
+﻿@model HostelProject.Models.Visitor
+@{
+    ViewData["Title"] = "Register Visitor - Admin/Staff Only";
+}
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">
+                        <i class="fas fa-user-plus me-2"></i>Register New Visitor
+                        <span class="badge bg-warning float-end">Staff Only</span>
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <!-- Messages -->
+                    @if (TempData["SuccessMessage"] != null)
+                    {
+                        <div class="alert alert-success alert-dismissible fade show" role="alert">
+                            @TempData["SuccessMessage"]
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    }
+                    @if (TempData["Error"] != null)
+                    {
+                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                            @TempData["Error"]
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    }
+
+                    <form method="post" asp-action="Create">
+                        @Html.AntiForgeryToken()
+
+                        <div class="alert alert-info">
+                            <i class="fas fa-info-circle me-2"></i>
+                            This form is for staff to register visitors at the hostel entrance.
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <!-- Visitor Name -->
+                                <div class="mb-3">
+                                    <label asp-for="Name" class="form-label">Visitor Name *</label>
+                                    <input asp-for="Name" class="form-control" required
+                                           placeholder="Enter visitor's full name" />
+                                    <span asp-validation-for="Name" class="text-danger"></span>
+                                </div>
+
+                                <!-- Student Selection - REQUIRED for staff -->
+                                <div class="mb-3">
+                                    <label asp-for="StudentId" class="form-label">Visiting Student *</label>
+                                    <select asp-for="StudentId" class="form-control" required>
+                                        <option value="">-- Select Student --</option>
+                                        @if (ViewBag.Students != null)
+                                        {
+                                            @foreach (var student in ViewBag.Students)
+                                            {
+                                                <option value="@student.StudentId">
+                                                    @student.Name (@student.StudentCode)
+                                                </option>
+                                            }
+                                        }
+                                    </select>
+                                    <span asp-validation-for="StudentId" class="text-danger"></span>
+                                </div>
+
+                                <!-- Visit Date -->
+                                <div class="mb-3">
+                                    <label asp-for="VisitDate" class="form-label">Visit Date & Time *</label>
+                                    @{
+                                        var currentDateTime = DateTime.Now.ToString("yyyy-MM-ddTHH:mm");
+                                    }
+                                    <input asp-for="VisitDate" type="datetime-local" class="form-control"
+                                           value="@currentDateTime" required />
+                                    <span asp-validation-for="VisitDate" class="text-danger"></span>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <!-- Purpose -->
+                                <div class="mb-3">
+                                    <label asp-for="Purpose" class="form-label">Purpose of Visit</label>
+                                    <textarea asp-for="Purpose" class="form-control" rows="3"
+                                              placeholder="Meeting, Delivery, Family visit, etc."></textarea>
+                                    <span asp-validation-for="Purpose" class="text-danger"></span>
+                                </div>
+
+                                <!-- Contact Number -->
+                                <div class="mb-3">
+                                    <label asp-for="Contact" class="form-label">Contact Number *</label>
+                                    <input asp-for="Contact" class="form-control" required
+                                           placeholder="e.g., 03001234567" />
+                                    <span asp-validation-for="Contact" class="text-danger"></span>
+                                </div>
+
+                                <!-- ID Card Number (Optional) -->
+                                <div class="mb-3">
+                                    <label class="form-label">ID Card Number (Optional)</label>
+                                    <input type="text" class="form-control"
+                                           placeholder="CNIC or other ID number" />
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Form Buttons -->
+                        <div class="d-flex justify-content-between mt-4">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-check-circle me-2"></i>Check-in Visitor
+                            </button>
+                            <a asp-action="Index" class="btn btn-secondary">
+                                <i class="fas fa-times me-2"></i>Cancel
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Help Text -->
+            <div class="card mt-3">
+                <div class="card-body">
+                    <h6><i class="fas fa-info-circle text-info me-2"></i>Staff Instructions:</h6>
+                    <ul class="mb-0">
+                        <li>Verify visitor's ID card at the entrance</li>
+                        <li>Enter accurate contact information</li>
+                        <li>Select the correct student being visited</li>
+                        <li>Record the exact check-in time</li>
+                        <li>Inform the student about their visitor</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

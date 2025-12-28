@@ -1,0 +1,20 @@
+﻿@model Visitor
+@{
+    ViewData["Title"] = "Visitor Details";
+}
+
+<h1>Visitor Details</h1>
+
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title">@Model.Name</h5>
+        <p class="card-text">
+            <strong>Visit Date:</strong> @Model.VisitDate.ToString("dd/MM/yyyy")<br>
+            <strong>Visiting Student:</strong> @Model.Student?.Name<br>
+            <strong>Purpose:</strong> @Model.Purpose<br>
+            <strong>Contact:</strong> @Model.Contact
+        </p>
+    </div>
+</div>
+
+<a asp-action="Index" class="btn btn-secondary mt-3">Back to List</a>

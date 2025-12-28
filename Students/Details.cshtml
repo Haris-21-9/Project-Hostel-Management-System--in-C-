@@ -1,0 +1,52 @@
+@model HostelProject.Models.Student
+
+@{
+    ViewData["Title"] = "Student Details";
+}
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Student Details</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p><strong>Student Code:</strong> @Model.StudentCode</p>
+                            <p><strong>Name:</strong> @Model.Name</p>
+                            <p><strong>Email:</strong> @Model.Email</p>
+                            <p><strong>Contact:</strong> @Model.Contact</p>
+                        </div>
+                        <div class="col-md-6">
+                            <p><strong>Status:</strong> <span class="badge @(Model.Status == "Active" ? "bg-success" : "bg-secondary")">@Model.Status</span></p>
+                            <p><strong>Room:</strong> @(Model.Room?.RoomNumber ?? "Not Assigned")</p>
+                            <p><strong>Check-in Date:</strong> @(Model.CheckInDate?.ToString("dd MMM yyyy") ?? "Not Checked In")</p>
+                            <p><strong>Check-out Date:</strong> @(Model.CheckOutDate?.ToString("dd MMM yyyy") ?? "Not Checked Out")</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <a asp-action="Edit" asp-route-id="@Model.StudentId" class="btn btn-warning">Edit</a>
+                    <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header bg-info text-white">
+                    <h6 class="mb-0">Quick Actions</h6>
+                </div>
+                <div class="card-body">
+                    <div class="d-grid gap-2">
+                        <a asp-action="Edit" asp-route-id="@Model.StudentId" class="btn btn-outline-primary btn-sm">Edit Student</a>
+                        <a asp-controller="Bookings" asp-action="Create" asp-route-studentId="@Model.StudentId" class="btn btn-outline-success btn-sm">New Booking</a>
+                        <a asp-controller="Payments" asp-action="Create" asp-route-studentId="@Model.StudentId" class="btn btn-outline-info btn-sm">Add Payment</a>
+                        <a asp-action="Delete" asp-route-id="@Model.StudentId" class="btn btn-outline-danger btn-sm">Delete Student</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
